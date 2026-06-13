@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <base href="/static/initialization/initialization_home/">
+
+    <title>initialization_homepage</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/owl.carousel.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+    <link rel="stylesheet" href="css/templatemo-style.css">
+
+    <style>
+        /* Heading Style */
+        .title {
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 28px;
+            font-weight: 800;
+            text-align: left;
+            position: relative;
+            top: -60px;
+            left: 85%;
+            transform: translateX(-25%);
+            background: linear-gradient( #ece93aff, #ece93aff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+           
+        }
+
+        /* Heading Style */
+        .after-encryption {
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 28px;
+            font-weight: 800;
+            text-align: left;
+            position: relative;
+             top: -60px;
+            left: 85%;
+            transform: translateX(-25%);
+            background: linear-gradient(90deg, #ece93aff, #ece93aff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Wrapper for scrollable table */
+        .table-container-before {
+            width: 130%;
+            margin: 0 auto;
+            overflow-x: auto;
+            overflow-y: hidden;
+            border-radius: 0;  /* Removed rounded edges */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            margin-left: 80px;
+            margin-bottom: 130px;
+        }
+
+        .table-container {
+            width: 300%;
+            margin: 0 auto;
+            overflow-x: auto;
+            overflow-y: hidden;
+            border-radius: 0;  /* Removed rounded edges */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            margin-left: 190px;
+            margin-bottom: 130px;
+        }
+
+        /* UPDATED TABLE STYLE */
+        table {
+            width: 30%;
+            border-collapse: collapse;
+            background: transparent !important;  /* Made the table background transparent */
+            backdrop-filter: blur(12px);  /* You can remove this if you don't want the blur effect */
+            border-radius: 0;  /* Removed rounded edges */
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        thead {
+            background: rgba(0, 0, 0, 0.3);  /* Dark background for header, you can adjust opacity */
+            color: #ece93aff;
+        }
+
+        thead th {
+            padding: 14px 12px;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 219, 161, 0.6) !important;    /* Light transparent hover color */
+            transform: scale(1.01);
+        }
+
+        td {
+    padding: 12px 10px;
+    text-align: center;
+    color: #ffffffff;
+    font-weight: 500;
+    border-right: 1px solid rgba(255, 255, 255, 0.2); /* Added small dividing line between <td> elements */
+}
+
+td:last-child {
+    border-right: none; /* Removes the border from the last <td> element in each row */
+}
+
+
+        /* UPDATED BUTTON COLORS */
+        .fancy-button {
+            background: #ece93aff!important;   /* NEW BUTTON COLOR */
+            color: #000000ff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .fancy-button:hover {
+            background: #ece93aff!important;    /* NEW HOVER COLOR */
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Input Fields */
+input[type="text"] {
+    width: 180px;
+    padding: 7px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    color: #000;  /* Set text color to black */
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #3a47d5;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+
+        strong {
+            font-weight: 700;
+        }
+
+        p {
+            font-weight: 600;
+            color: #333;
+        }
+
+
+        input[type="text"]::placeholder {
+    color: #ffffff;  /* Placeholder text color set to white */
+}
+
+
+    </style>
+</head>
+
+<body>
+    <script>
+        {% for msg in messages %}
+            alert('{{ msg }}')
+        {% endfor %}
+    </script>
+
+    <!-- PRE LOADER -->
+    <section class="preloader">
+        <div class="spinner">
+            <span class="spinner-rotate"></span>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                </button>
+                <!-- Logo Text Here -->
+                <a href="/initialization_home/" class="navbar-brand">INITIALIZATION</a>
+            </div>
+
+            <!-- MENU LINKS -->
+            <div class="collapse navbar-collapse" style="margin-left:550px;">
+    <ul class="nav navbar-nav navbar-nav-first">
+        <li class="{% if request.path == '/initialization_home/' %}active{% endif %}">
+            <a href="/initialization_home/" class="smoothScroll">HOME</a>
+        </li>
+        <li class="{% if request.path == '/ad_min_final_report/' %}active{% endif %}">
+            <a href="/ad_min_final_report/" class="smoothScroll">OUTCOME</a>
+        </li>
+        <li class="{% if request.path == '/initialization_scan/' %}active{% endif %}">
+            <a href="/initialization_scan/" class="smoothScroll">SCAN</a>
+        </li>
+        <li class="{% if request.path == '/initialization_file/' %}active{% endif %}">
+            <a href="/initialization_file/" class="smoothScroll">FILE</a>
+        </li>
+        <li class="{% if request.path == '/initialization_logout/' %}active{% endif %}">
+            <a href="/initialization_logout/" class="smoothScroll">LOGOUT</a>
+        </li>
+    </ul>
+</div>
+
+        </div>
+    </section>
+
+    <section id="home" class="slider" data-stellar-background-ratio="0.5">
+        <div class="row">
+            <div class="owl-carousel owl-theme">
+                <div class="item item-first">
+                    <!-- Video background -->
+                    <video autoplay muted loop>
+                        <source src="{% static 'initialization/initialization_home/images/init.mp4' %}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+
+                    <div class="caption">
+                        <div class="container">
+                            <div class="col-md-8 col-sm-12">
+
+               
+
+
+
+                <h2 class="title">CAPTURE</h2>
+
+<div class="table-container">
+
+    <table>
+        <thead>
+            <tr>
+                <th>PROJECT ID</th>
+                <th>MATERIAL SELECTION</th>
+                                                        <th>PROJECT DESCRIPTION</th>
+                                                        <th>EXPECTED OUTPUT SIZE</th>
+                                                        <th>PRIORITY LEVEL</th>
+                <th>ACTION</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in data %}
+                {% if item.initialization_decrypt is True %}
+                    <tr>
+                        <td style="text-align:left;">{{ item.project_id }}</td>
+
+                        <td>{{ item.material_selection }}</td>
+                                                        <td>{{ item.project_description }}</td>
+                                                        <td>{{ item.expected_output_size }}</td>
+                                                        <td>{{ item.priority_level }}</td>
+
+                        <td>
+                            {% if item.initialization_scanned %}
+                                <p style="color:white;"><strong>....SCANNED....</strong></p>
+                            {% else %}
+                                <a href="/initialization_calculation/{{ item.project_id }}/">
+                                    <button class="fancy-button" role="button"><strong>SCAN</strong></button>
+                                </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="9" style="text-align:center;">NO DATA &nbsp;AVAILABLE</td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+
+
+
+
+
+
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCRIPTS -->
+    <script src="js/jquery.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/wow.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/smoothscroll.js"></script>
+    <script src="js/custom.js"></script>
+
+</body>
+</html>

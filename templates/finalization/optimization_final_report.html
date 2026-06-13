@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <base href="/static/finalization/finalization_home/">
+
+
+        <meta charset="utf-8">
+        <title>optimization_final_report</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="" name="keywords">
+        <meta content="" name="description">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+</head>
+
+    <style>
+        /* Heading Style */
+        .before-encryption {
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 28px;
+            font-weight: 800;
+            text-align: left;
+            position: relative;
+            top: -130px;
+            left: 85%;
+            transform: translateX(-25%);
+            background: linear-gradient( #f1c152, #f1c152);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+           
+        }
+
+        /* Heading Style */
+        .after-encryption {
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 28px;
+            font-weight: 800;
+            text-align: left;
+            position: relative;
+             top: -60px;
+            left: 85%;
+            transform: translateX(-25%);
+            background: linear-gradient(90deg, #f1c152, #f1c152);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Wrapper for scrollable table */
+        .table-container-before {
+            width: 190%;
+            margin: 0 auto;
+            overflow-x: auto;
+            overflow-y: hidden;
+            border-radius: 0;  /* Removed rounded edges */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            margin-left: 20px;
+            margin-bottom: 80px;
+        }
+
+        .table-container-after {
+            width: 300%;
+            margin: 0 auto;
+            overflow-x: auto;
+            overflow-y: hidden;
+            border-radius: 0;  /* Removed rounded edges */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+           margin-left: 120px;
+            margin-bottom: -50px;
+        }
+
+        /* UPDATED TABLE STYLE */
+        table {
+            width: 30%;
+            border-collapse: collapse;
+            background: transparent !important;  /* Made the table background transparent */
+            backdrop-filter: blur(12px);  /* You can remove this if you don't want the blur effect */
+            border-radius: 0;  /* Removed rounded edges */
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        thead {
+            background: rgba(0, 0, 0, 0.3);  /* Dark background for header, you can adjust opacity */
+            color: #f1c152;
+        }
+
+        thead th {
+            padding: 14px 12px;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 219, 161, 0.6) !important;    /* Light transparent hover color */
+            transform: scale(1.01);
+        }
+
+        td {
+    padding: 12px 10px;
+    text-align: center;
+    color: #ffffffff;
+    font-weight: 500;
+    border-right: 1px solid rgba(255, 255, 255, 0.2); /* Added small dividing line between <td> elements */
+}
+
+td:last-child {
+    border-right: none; /* Removes the border from the last <td> element in each row */
+}
+
+
+        /* UPDATED BUTTON COLORS */
+        .fancy-button {
+            background: #f1c152!important;   /* NEW BUTTON COLOR */
+            color: #000000ff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .fancy-button:hover {
+            background: #f1c152!important;    /* NEW HOVER COLOR */
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Input Fields */
+input[type="text"] {
+    width: 180px;
+    padding: 7px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    color: #000;  /* Set text color to black */
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #3a47d5;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+
+        strong {
+            font-weight: 700;
+        }
+
+        p {
+            font-weight: 600;
+            color: #333;
+        }
+
+
+        input[type="text"]::placeholder {
+    color: #ffffff;  /* Placeholder text color set to white */
+}
+
+
+    </style>
+
+</head>
+<body>
+
+
+        <script>
+
+		{% for msg in messages %}
+			alert('{{ msg }}')
+		{% endfor %}
+
+	</script>
+
+
+        <!-- Spinner Start -->
+        <div id="spinner" class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50  d-flex align-items-center justify-content-center">
+            <div class="spinner-grow text-primary" role="status"></div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Topbar start -->
+        <div class="container-fluid fixed-top">
+            <div class="container">
+                <nav class="navbar navbar-light navbar-expand-lg py-3">
+                    <a href="/finalization_home/" class="navbar-brand">
+                        <h1 class="mb-0" style="color:white;">FINAL<span class="text-primary">IZATION</span> </h1>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="fa fa-bars text-primary"></span>
+                    </button>
+                    <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+
+                        <div class="navbar-nav ms-lg-auto mx-xl-auto">
+                            <a href="/finalization_home/" class="nav-item nav-link ">HOME</a>
+                            <a href="/optimization_final_report/" class="nav-item nav-link active" >OPTIM</a>
+                            <a href="/finalization_scan/" class="nav-item nav-link" >DISCUSS</a>
+                            <a href="/finalization_file/" class="nav-item nav-link" >OUTPUT</a>
+                            <a href="/finalization_logout/" class="nav-item nav-link" >LOGOUT</a>  
+                        </div>
+                        
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <!-- Topbar End -->
+
+
+        <!-- Hero Start -->
+        <div class="container-fluid hero-header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-7">
+                        <div class="hero-header-inner animated zoomIn">
+                        
+                           
+
+
+
+                               {% for item in data %}
+    {% if item.finalization_decrypt is False %}
+        <h4 class="before-encryption">OPTIMIZATION REPORT</h4>
+        <div class="table-container-before">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PROJECT ID</th>
+                        <th>MATERIAL</th>
+
+                        {% if item.material_selection == "Robotic Hand" %}
+                            <th>LAYER THICKNESS ADJUST</th>
+                            <th>CAMERA CORRECTION OFFSET</th>
+                            <th>MATERIAL SWITCH TIME</th>
+                            <th>INTER-LAYER COOLING</th>
+
+                        {% elif item.material_selection == "Robot Leg" %}
+                            <th>LAYER THICKNESS ADJUST</th>
+                            <th>CAMERA CORRECTION OFFSET</th>
+                            <th>SEAM COMPENSATION</th>
+                            <th>COOLING TIME</th>
+
+                        {% elif item.material_selection == "Vibration-Absorbing Metamaterial" %}
+                            <th>LAYER THICKNESS ADJUST</th>
+                            <th>CAMERA CORRECTION OFFSET</th>
+                            <th>LATTICE ORIENTATION</th>
+                            <th>MATERIAL BLEND RATIO</th>
+
+                        {% elif item.material_selection == "Flexible Robot Gripper" %}
+                            <th>LAYER THICKNESS ADJUST</th>
+                            <th>CAMERA CORRECTION OFFSET</th>
+                            <th>SOFT REGION OVERLAP</th>
+                            <th>HOLD TIME / LAYER</th>
+
+                        {% elif item.material_selection == "Medical Prosthetic Joint" %}
+                            <th>LAYER THICKNESS ADJUST</th>
+                            <th>CAMERA CORRECTION OFFSET</th>
+                            <th>MICRO-GAP FILL FLOW</th>
+                            <th>THERMAL COMPENSATION</th>
+                        {% endif %}
+
+                        <th colspan="3" style="text-align:center;">ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>{{ item.project_id }}</td>
+                        <td>{{ item.encrypted_material_selection }}</td>
+
+                        <!-- ENCRYPTED VALUES -->
+                        {% if item.material_selection == "Robotic Hand" %}
+                            <td>{{ item.encrypted_a_layer_thickness_adjustment }}</td>
+                            <td>{{ item.encrypted_a_camera_correction_offset }}</td>
+                            <td>{{ item.encrypted_a_material_switching_time }}</td>
+                            <td>{{ item.encrypted_a_inter_layer_cooling_time }}</td>
+
+                        {% elif item.material_selection == "Robot Leg" %}
+                            <td>{{ item.encrypted_b_layer_thickness_adjustment }}</td>
+                            <td>{{ item.encrypted_b_camera_correction_offset }}</td>
+                            <td>{{ item.encrypted_b_seam_compensation }}</td>
+                            <td>{{ item.encrypted_b_cooling_time }}</td>
+
+                        {% elif item.material_selection == "Vibration-Absorbing Metamaterial" %}
+                            <td>{{ item.encrypted_c_layer_thickness_adjustment }}</td>
+                            <td>{{ item.encrypted_c_camera_correction_offset }}</td>
+                            <td>{{ item.encrypted_c_lattice_orientation_correction }}</td>
+                            <td>{{ item.encrypted_c_material_blend_ratio }}</td>
+
+                        {% elif item.material_selection == "Flexible Robot Gripper" %}
+                            <td>{{ item.encrypted_d_layer_thickness_adjustment }}</td>
+                            <td>{{ item.encrypted_d_camera_correction_offset }}</td>
+                            <td>{{ item.encrypted_d_soft_region_overlap }}</td>
+                            <td>{{ item.encrypted_d_hold_time_per_layer }}</td>
+
+                        {% elif item.material_selection == "Medical Prosthetic Joint" %}
+                            <td>{{ item.encrypted_e_layer_thickness_adjustment }}</td>
+                            <td>{{ item.encrypted_e_camera_correction_offset }}</td>
+                            <td>{{ item.encrypted_e_micro_gap_fill_flow }}</td>
+                            <td>{{ item.encrypted_e_thermal_compensation }}</td>
+                        {% endif %}
+
+                        <!-- GetKey or GotKey -->
+                        <td>
+                            {% if item.finalization_get_key is False %}
+                                <a href="/getkey_finalization/{{ item.project_id }}/">
+                                    <button class="fancy-button"><strong>GetKey</strong></button>
+                                </a>
+                            {% else %}
+                                <p style="color:white;"><strong>GotKey</strong></p>
+                            {% endif %}
+                        </td>
+
+                        <!-- Decrypt Form -->
+                        <form action="/decrypt_data_finalization/{{ item.project_id }}/" method="POST">
+                            {% csrf_token %}
+                            <td>
+                                <input type="text" name="decryption_key" placeholder="Decryption Key" required autocomplete="off">
+                            </td>
+                            <td>
+                                <button class="fancy-button" type="submit"><strong>Decrypt</strong></button>
+                            </td>
+                        </form>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    {% else %}
+        <!-- AFTER DECRYPT -->
+        <h4 class="after-encryption">OPTIMIZATION REPORT</h4>
+        <div class="table-container-after">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PROJECT ID</th>
+                        <th>MATERIAL</th>
+
+                        {% if item.material_selection == "Robotic Hand" %}
+                            <th>LAYER THICKNESS ADJUST</th>
+                            <th>CAMERA CORRECTION OFFSET</th>
+                            <th>MATERIAL SWITCH TIME</th>
+                            <th>INTER-LAYER COOLING</th>
+
+                        {% elif item.material_selection == "Robot Leg" %}
+                            <th>LAYER THICKNESS ADJUST</th>
+                            <th>CAMERA CORRECTION OFFSET</th>
+                            <th>SEAM COMPENSATION</th>
+                            <th>COOLING TIME</th>
+
+                        {% elif item.material_selection == "Vibration-Absorbing Metamaterial" %}
+                            <th>LAYER THICKNESS ADJUST</th>
+                            <th>CAMERA CORRECTION OFFSET</th>
+                            <th>LATTICE ORIENTATION</th>
+                            <th>MATERIAL BLEND RATIO</th>
+
+                        {% elif item.material_selection == "Flexible Robot Gripper" %}
+                            <th>LAYER THICKNESS ADJUST</th>
+                            <th>CAMERA CORRECTION OFFSET</th>
+                            <th>SOFT REGION OVERLAP</th>
+                            <th>HOLD TIME / LAYER</th>
+
+                        {% elif item.material_selection == "Medical Prosthetic Joint" %}
+                            <th>LAYER THICKNESS ADJUST</th>
+                            <th>CAMERA CORRECTION OFFSET</th>
+                            <th>MICRO-GAP FILL FLOW</th>
+                            <th>THERMAL COMPENSATION</th>
+                        {% endif %}
+
+                        <th style="text-align:center;">ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>{{ item.project_id }}</td>
+                        <td>{{ item.material_selection }}</td>
+
+                        <!-- DECRYPTED VALUES -->
+                        {% if item.material_selection == "Robotic Hand" %}
+                            <td>{{ item.decrypted_a_layer_thickness_adjustment }}</td>
+                            <td>{{ item.decrypted_a_camera_correction_offset }}</td>
+                            <td>{{ item.decrypted_a_material_switching_time }}</td>
+                            <td>{{ item.decrypted_a_inter_layer_cooling_time }}</td>
+
+                        {% elif item.material_selection == "Robot Leg" %}
+                            <td>{{ item.decrypted_b_layer_thickness_adjustment }}</td>
+                            <td>{{ item.decrypted_b_camera_correction_offset }}</td>
+                            <td>{{ item.decrypted_b_seam_compensation }}</td>
+                            <td>{{ item.decrypted_b_cooling_time }}</td>
+
+                        {% elif item.material_selection == "Vibration-Absorbing Metamaterial" %}
+                            <td>{{ item.decrypted_c_layer_thickness_adjustment }}</td>
+                            <td>{{ item.decrypted_c_camera_correction_offset }}</td>
+                            <td>{{ item.decrypted_c_lattice_orientation_correction }}</td>
+                            <td>{{ item.decrypted_c_material_blend_ratio }}</td>
+
+                        {% elif item.material_selection == "Flexible Robot Gripper" %}
+                            <td>{{ item.decrypted_d_layer_thickness_adjustment }}</td>
+                            <td>{{ item.decrypted_d_camera_correction_offset }}</td>
+                            <td>{{ item.decrypted_d_soft_region_overlap }}</td>
+                            <td>{{ item.decrypted_d_hold_time_per_layer }}</td>
+
+                        {% elif item.material_selection == "Medical Prosthetic Joint" %}
+                            <td>{{ item.decrypted_e_layer_thickness_adjustment }}</td>
+                            <td>{{ item.decrypted_e_camera_correction_offset }}</td>
+                            <td>{{ item.decrypted_e_micro_gap_fill_flow }}</td>
+                            <td>{{ item.decrypted_e_thermal_compensation }}</td>
+                        {% endif %}
+
+                        <td><p style="color:white"><strong>....Decrypted....</strong></p></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    {% endif %}
+{% endfor %}
+
+
+
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Hero End -->
+
+				
+
+
+
+
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-primary border-3 border-light back-to-top"><i class="fa fa-arrow-up"></i></a>   
+
+        
+        <!-- JavaScript Libraries -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/wow/wow.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/waypoints/waypoints.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+        <!-- Template Javascript -->
+        <script src="js/main.js"></script>
+    </body>
+
+</html>

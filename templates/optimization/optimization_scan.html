@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <base href="/static/optimization/optimization_home/">
+<!--
+New Event
+http://www.templatemo.com/tm-486-new-event
+-->
+<title>optimization scan</title>
+<meta name="description" content="">
+<meta name="author" content="">
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/animate.css">
+<link rel="stylesheet" href="css/font-awesome.min.css">
+<link rel="stylesheet" href="css/owl.theme.css">
+<link rel="stylesheet" href="css/owl.carousel.css">
+
+<!-- Main css -->
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Google Font -->
+<link href='https://fonts.googleapis.com/css?family=Poppins:400,500,600' rel='stylesheet' type='text/css'>
+
+    <style>
+        /* Heading Style */
+        .title {
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 28px;
+            font-weight: 800;
+            text-align: left;
+            position: relative;
+            top: -60px;
+            left: 65%;
+            transform: translateX(-25%);
+            background: linear-gradient( #ece93aff, #ece93aff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+           
+        }
+
+        /* Heading Style */
+        .after-encryption {
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 28px;
+            font-weight: 800;
+            text-align: left;
+            position: relative;
+             top: -60px;
+            left: 85%;
+            transform: translateX(-25%);
+            background: linear-gradient(90deg, #ece93aff, #ece93aff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Wrapper for scrollable table */
+        .table-container-before {
+            width: 130%;
+            margin: 0 auto;
+            overflow-x: auto;
+            overflow-y: hidden;
+            border-radius: 0;  /* Removed rounded edges */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            margin-left: 20px;
+            margin-bottom: -50px;
+        }
+
+        .table-container {
+            width: 300%;
+            margin: 0 auto;
+            overflow-x: auto;
+            overflow-y: hidden;
+            border-radius: 0;  /* Removed rounded edges */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            margin-left: 60px;
+            margin-bottom: -50px;
+        }
+
+        /* UPDATED TABLE STYLE */
+        table {
+            width: 30%;
+            border-collapse: collapse;
+            background: transparent !important;  /* Made the table background transparent */
+            backdrop-filter: blur(12px);  /* You can remove this if you don't want the blur effect */
+            border-radius: 0;  /* Removed rounded edges */
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        thead {
+            background: rgba(0, 0, 0, 0.3);  /* Dark background for header, you can adjust opacity */
+            color: #ece93aff;
+        }
+
+        thead th {
+            padding: 14px 12px;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 219, 161, 0.6) !important;    /* Light transparent hover color */
+            transform: scale(1.01);
+        }
+
+        td {
+    padding: 12px 10px;
+    text-align: center;
+    color: #ffffffff;
+    font-weight: 500;
+    border-right: 1px solid rgba(255, 255, 255, 0.2); /* Added small dividing line between <td> elements */
+}
+
+td:last-child {
+    border-right: none; /* Removes the border from the last <td> element in each row */
+}
+
+
+        /* UPDATED BUTTON COLORS */
+        .fancy-button {
+            background: #ece93aff!important;   /* NEW BUTTON COLOR */
+            color: #000000ff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .fancy-button:hover {
+            background: #ece93aff!important;    /* NEW HOVER COLOR */
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Input Fields */
+input[type="text"] {
+    width: 180px;
+    padding: 7px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    color: #000;  /* Set text color to black */
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #3a47d5;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+
+        strong {
+            font-weight: 700;
+        }
+
+        p {
+            font-weight: 600;
+            color: #333;
+        }
+
+
+        input[type="text"]::placeholder {
+    color: #ffffff;  /* Placeholder text color set to white */
+}
+
+
+    </style>
+</head>
+
+<body data-spy="scroll" data-offset="50" data-target=".navbar-collapse">
+
+
+
+
+	<script>
+
+		{% for msg in messages %}
+			alert('{{ msg }}')
+		{% endfor %}
+
+	</script>
+
+<!-- =========================
+     PRE LOADER       
+============================== -->
+<div class="preloader">
+
+	<div class="sk-rotating-plane"></div>
+
+</div>
+
+
+<!-- =========================
+     NAVIGATION LINKS     
+============================== -->
+<div class="navbar navbar-fixed-top custom-navbar" role="navigation">
+	<div class="container">
+
+		<!-- navbar header -->
+		<div class="navbar-header">
+			<button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+				<span class="icon icon-bar"></span>
+				<span class="icon icon-bar"></span>
+				<span class="icon icon-bar"></span>
+			</button>
+			<a href="/optimization_home/" class="navbar-brand">OPTIMIZATION</a>
+		</div>
+
+		<div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+
+			 <li class="{% if request.path == '/optimization_home/' %}active{% endif %}">
+        <a href="/optimization_home/" class="smoothScroll" style="font-size:15px;">HOME</a>
+    </li>
+
+    <li class="{% if request.path == '/initialization_final_report/' %}active{% endif %}">
+        <a href="/initialization_final_report/" class="smoothScroll" style="font-size:15px;">INIT</a>
+    </li>
+
+    <li class="{% if request.path == '/optimization_scan/' %}active{% endif %}">
+        <a href="/optimization_scan/" class="smoothScroll" style="font-size:15px;">ANALYZE</a>
+    </li>
+
+    <li class="{% if request.path == '/optimization_file/' %}active{% endif %}">
+        <a href="/optimization_file/" class="smoothScroll" style="font-size:15px;">FILE</a>
+    </li>
+
+    <li class="{% if request.path == '/optimization_logout/' %}active{% endif %}">
+        <a href="/optimization_logout/" class="smoothScroll" style="font-size:15px;">LOGOUT</a>
+    </li>
+
+</ul>
+
+		</div>
+
+	</div>
+</div>
+
+
+<!-- =========================
+    INTRO SECTION   
+============================== -->
+<section id="intro" class="parallax-section">
+	<div class="container">
+		<div class="row">
+
+			<div class="col-md-12 col-sm-12">
+				
+				
+   {% for item in data %}
+    {% if item.optimization_decrypt is True %}
+
+        <h2 class="title">CAPTURE</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PROJECT ID</th>
+                        <th>MATERIAL</th>
+
+                        {% if item.material_selection == "Robotic Hand" %}
+                            <th>FIRST LAYER THICKNESS</th>
+                            <th>NOZZLE FLOW RATE</th>
+                            <th>CURING TIME</th>
+                            <th>ADHESION MARGIN</th>
+
+                        {% elif item.material_selection == "Robot Leg" %}
+                            <th>FIRST LAYER THICKNESS</th>
+                            <th>NOZZLE FLOW RATE</th>
+                            <th>BED TEMPERATURE</th>
+                            <th>JOINT CLEARANCE</th>
+
+                        {% elif item.material_selection == "Vibration-Absorbing Metamaterial" %}
+                            <th>FIRST LAYER THICKNESS</th>
+                            <th>NOZZLE FLOW RATE</th>
+                            <th>POROSITY FILL RATIO</th>
+                            <th>LATTICE SPACING</th>
+
+                        {% elif item.material_selection == "Flexible Robot Gripper" %}
+                            <th>FIRST LAYER THICKNESS</th>
+                            <th>NOZZLE FLOW RATE</th>
+                            <th>ELASTIC CURE DELAY</th>
+                            <th>GRIP PAD THICKNESS</th>
+
+                        {% elif item.material_selection == "Medical Prosthetic Joint" %}
+                            <th>FIRST LAYER THICKNESS</th>
+                            <th>NOZZLE FLOW RATE</th>
+                            <th>STERILITY PRE-HEAT</th>
+                            <th>JOINT CLEARANCE</th>
+                        {% endif %}
+                        
+                        <th style="text-align:center;">ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>{{ item.project_id }}</td>
+                        <td>{{ item.material_selection }}</td>
+
+                        {% if item.material_selection == "Robotic Hand" %}
+                            <td>{{ item.a_first_layer_thickness }}</td>
+                            <td>{{ item.a_nozzle_flow_rate }}</td>
+                            <td>{{ item.a_curing_time_hard_resin }}</td>
+                            <td>{{ item.a_adhesion_margin }}</td>
+
+                        {% elif item.material_selection == "Robot Leg" %}
+                            <td>{{ item.b_first_layer_thickness }}</td>
+                            <td>{{ item.b_nozzle_flow_rate }}</td>
+                            <td>{{ item.b_bed_temperature }}</td>
+                            <td>{{ item.b_initial_joint_clearance }}</td>
+
+                        {% elif item.material_selection == "Vibration-Absorbing Metamaterial" %}
+                            <td>{{ item.c_first_layer_thickness }}</td>
+                            <td>{{ item.c_nozzle_flow_rate }}</td>
+                            <td>{{ item.c_porosity_fill_ratio }}</td>
+                            <td>{{ item.c_lattice_spacing }}</td>
+
+                        {% elif item.material_selection == "Flexible Robot Gripper" %}
+                            <td>{{ item.d_first_layer_thickness }}</td>
+                            <td>{{ item.d_nozzle_flow_rate }}</td>
+                            <td>{{ item.d_elastic_cure_delay }}</td>
+                            <td>{{ item.d_grip_pad_thickness }}</td>
+
+                        {% elif item.material_selection == "Medical Prosthetic Joint" %}
+                            <td>{{ item.e_first_layer_thickness }}</td>
+                            <td>{{ item.e_nozzle_flow_rate }}</td>
+                            <td>{{ item.e_sterility_pre_heat }}</td>
+                            <td>{{ item.e_joint_clearance }}</td>
+                        {% endif %}
+
+                        <td>
+                            {% if item.optimization_scanned %}
+                                <p style="color:white;"><strong>....SCANNED....</strong></p>
+                            {% else %}
+                                <a href="/optimization_calculation/{{ item.project_id }}/">
+                                    <button class="fancy-button" role="button">
+                                        <strong>SCAN</strong>
+                                    </button>
+                                </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    {% endif %}
+{% endfor %}
+
+
+
+
+
+				
+			</div>
+
+
+		</div>
+	</div>
+</section>
+
+
+
+
+
+
+
+<!-- Back top -->
+<a href="#back-top" class="go-top"><i class="fa fa-angle-up"></i></a>
+
+
+<!-- =========================
+     SCRIPTS   
+============================== -->
+<script src="js/jquery.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery.parallax.js"></script>
+<script src="js/owl.carousel.min.js"></script>
+<script src="js/smoothscroll.js"></script>
+<script src="js/wow.min.js"></script>
+<script src="js/custom.js"></script>
+
+
+
+                        
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    
+        <base href="/static/evaluation/evaluation_home/">
+        <meta charset="utf-8">
+        <title>finalization_final_report</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="Free Website Template" name="keywords">
+        <meta content="Free Website Template" name="description">
+
+        <!-- Favicon -->
+        <link href="img/favicon.ico" rel="icon">
+
+        <!-- Google Font -->
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400|Nunito:600,700" rel="stylesheet"> 
+        
+        <!-- CSS Libraries -->
+        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+        <link href="lib/flaticon/font/flaticon.css" rel="stylesheet">
+        <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+
+</head>
+
+    <style>
+        /* Heading Style */
+        .before-encryption {
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 28px;
+            font-weight: 800;
+            text-align: left;
+            position: relative;
+            top: -10px;
+            left: 15%;
+            transform: translateX(-25%);
+            background: linear-gradient( #fbaf32, #fbaf32);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+           
+        }
+
+        /* Heading Style */
+        .after-encryption {
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 28px;
+            font-weight: 800;
+            text-align: left;
+            position: relative;
+             top: -60px;
+            left: 15%;
+            transform: translateX(-25%);
+            background: linear-gradient(90deg, #fbaf32, #fbaf32);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Wrapper for scrollable table */
+        .table-container-before {
+            width: 140%;
+            margin: 0 auto;
+            overflow-x: auto;
+            overflow-y: hidden;
+            border-radius: 0;  /* Removed rounded edges */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            margin-left: -90px;
+            margin-bottom: 40px;
+        }
+
+        .table-container-after {
+            width: 300%;
+            margin: 0 auto;
+            overflow-x: auto;
+            overflow-y: hidden;
+            border-radius: 0;  /* Removed rounded edges */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+           margin-left: 5%;
+            margin-bottom: -50px;
+        }
+
+        /* UPDATED TABLE STYLE */
+        table {
+            width: 30%;
+            border-collapse: collapse;
+            background: transparent !important;  /* Made the table background transparent */
+            backdrop-filter: blur(12px);  /* You can remove this if you don't want the blur effect */
+            border-radius: 0;  /* Removed rounded edges */
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        thead {
+            background: rgba(0, 0, 0, 0.3);  /* Dark background for header, you can adjust opacity */
+            color: #fbaf32;
+        }
+
+        thead th {
+            padding: 14px 12px;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 219, 161, 0.6) !important;    /* Light transparent hover color */
+            transform: scale(1.01);
+        }
+
+        td {
+    padding: 12px 10px;
+    text-align: center;
+    color: #ffffffff;
+    font-weight: 500;
+    border-right: 1px solid rgba(255, 255, 255, 0.2); /* Added small dividing line between <td> elements */
+}
+
+td:last-child {
+    border-right: none; /* Removes the border from the last <td> element in each row */
+}
+
+
+        /* UPDATED BUTTON COLORS */
+        .fancy-button {
+            background: #fbaf32!important;   /* NEW BUTTON COLOR */
+            color: #000000ff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .fancy-button:hover {
+            background: #fbaf32!important;    /* NEW HOVER COLOR */
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Input Fields */
+input[type="text"] {
+    width: 180px;
+    padding: 7px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    color: #000;  /* Set text color to black */
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #3a47d5;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+
+        strong {
+            font-weight: 700;
+        }
+
+        p {
+            font-weight: 600;
+            color: #333;
+        }
+
+
+        input[type="text"]::placeholder {
+    color: #ffffff;  /* Placeholder text color set to white */
+}
+
+
+    </style>
+
+</head>
+ <body>
+
+
+        <script>
+
+		{% for msg in messages %}
+			alert('{{ msg }}')
+		{% endfor %}
+
+	    </script>
+
+
+        <!-- Nav Bar Start -->
+        <div class="navbar navbar-expand-lg bg-light navbar-light">
+            <div class="container-fluid">
+                <a href="/evaluation_home/" class="navbar-brand">Eval<span>uation</span></a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto">
+                        <a href="/evaluation_home/" class="nav-item nav-link ">HOME</a>
+                        <a href="/finalization_final_report/" class="nav-item nav-link active">FINAL</a>
+                        <a href="/evaluation_scan/" class="nav-item nav-link">READ</a>
+                        <a href="/evaluation_file/" class="nav-item nav-link">FILE</a>
+                        <a href="/evaluation_logout/" class="nav-item nav-link">LOGOUT</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Nav Bar End -->
+
+
+        <!-- Carousel Start -->
+        <div class="carousel">
+            <div class="container-fluid">
+                <div class="owl-carousel">
+                    <div class="carousel-item">
+                        <div class="carousel-img">
+                            <img src="img/carousel-1.jpg" alt="Image">
+                        </div>
+                        <div class="carousel-text">
+                            
+
+
+
+
+                            {% for item in data %}
+    {% if item.evaluation_decrypt is False %}
+        <h4 class="before-encryption">FINALIZATION REPORT</h4>
+        <div class="table-container-before">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PROJECT ID</th>
+                        <th>MATERIAL</th>
+
+                        {% if item.material_selection == "Robotic Hand" %}
+                            <th>FINAL CURING CYCLE</th>
+                            <th>SHRINKAGE CORRECTION</th>
+                            <th>SMOOTHING PASSES</th>
+                            <th>FIT TOLERANCE</th>
+
+                        {% elif item.material_selection == "Robot Leg" %}
+                            <th>FINAL CURING CYCLE</th>
+                            <th>SHRINKAGE CORRECTION</th>
+                            <th>SUPPORT REMOVAL TIME</th>
+                            <th>LOAD BEARING TEST</th>
+
+                        {% elif item.material_selection == "Vibration Metamaterial" %}
+                            <th>FINAL CURING CYCLE</th>
+                            <th>LATTICE SHRINKAGE CORRECTION</th>
+                            <th>BONDING CHECK SCORE</th>
+                            <th>MASS CHECK</th>
+
+                        {% elif item.material_selection == "Flexible Robot Gripper" %}
+                            <th>FINAL CURING CYCLE</th>
+                            <th>ELASTIC RECOVERY</th>
+                            <th>EDGE FINISHING</th>
+                            <th>PAD ADHESION</th>
+
+                        {% elif item.material_selection == "Medical Prosthetic Joint" %}
+                            <th>FINAL CURING CYCLE</th>
+                            <th>STERILITY BAKE</th>
+                            <th>MICRO GAP MEASURE</th>
+                            <th>ROTATION SMOOTHNESS</th>
+                        {% endif %}
+
+                        <th colspan="3" style="text-align:center;">ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>{{ item.project_id }}</td>
+                        <td>{{ item.encrypted_material_selection }}</td>
+
+                        <!-- ENCRYPTED VALUES -->
+                        {% if item.material_selection == "Robotic Hand" %}
+                            <td>{{ item.encrypted_a_final_curing_cycle }}</td>
+                            <td>{{ item.encrypted_a_shrinkage_correction }}</td>
+                            <td>{{ item.encrypted_a_surface_smoothing_passes }}</td>
+                            <td>{{ item.encrypted_a_fit_tolerance }}</td>
+
+                        {% elif item.material_selection == "Robot Leg" %}
+                            <td>{{ item.encrypted_b_final_curing_cycle }}</td>
+                            <td>{{ item.encrypted_b_shrinkage_correction }}</td>
+                            <td>{{ item.encrypted_b_support_removal_time }}</td>
+                            <td>{{ item.encrypted_b_load_bearing_test }}</td>
+
+                        {% elif item.material_selection == "Vibration Metamaterial" %}
+                            <td>{{ item.encrypted_c_final_curing_cycle }}</td>
+                            <td>{{ item.encrypted_c_lattice_shrinkage_correction }}</td>
+                            <td>{{ item.encrypted_c_bonding_check_score }}</td>
+                            <td>{{ item.encrypted_c_mass_check }}</td>
+
+                        {% elif item.material_selection == "Flexible Robot Gripper" %}
+                            <td>{{ item.encrypted_d_final_curing_cycle }}</td>
+                            <td>{{ item.encrypted_d_elastic_recovery }}</td>
+                            <td>{{ item.encrypted_d_edge_finishing }}</td>
+                            <td>{{ item.encrypted_d_pad_adhesion }}</td>
+
+                        {% elif item.material_selection == "Medical Prosthetic Joint" %}
+                            <td>{{ item.encrypted_e_final_curing_cycle }}</td>
+                            <td>{{ item.encrypted_e_sterility_bake }}</td>
+                            <td>{{ item.encrypted_e_micro_gap_final_measure }}</td>
+                            <td>{{ item.encrypted_e_rotation_smoothness }}</td>
+                        {% endif %}
+
+                        <!-- GetKey or GotKey -->
+                        <td>
+                            {% if item.evaluation_get_key is False %}
+                                <a href="/getkey_evaluation/{{ item.project_id }}/">
+                                    <button class="fancy-button"><strong>GetKey</strong></button>
+                                </a>
+                            {% else %}
+                                <p style="color:white;"><strong>GotKey</strong></p>
+                            {% endif %}
+                        </td>
+
+                        <!-- Decrypt Form -->
+                        <form action="/decrypt_data_evaluation/{{ item.project_id }}/" method="POST">
+                            {% csrf_token %}
+                            <td>
+                                <input type="text" name="decryption_key"
+                                       placeholder="Decryption Key" required autocomplete="off">
+                            </td>
+                            <td>
+                                <button class="fancy-button" type="submit"><strong>Decrypt</strong></button>
+                            </td>
+                        </form>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    {% else %}
+        <!-- AFTER DECRYPT -->
+        <h4 class="after-encryption">EVALUATION REPORT</h4>
+        <div class="table-container-after">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PROJECT ID</th>
+                        <th>MATERIAL</th>
+
+                        {% if item.material_selection == "Robotic Hand" %}
+                            <th>FINAL CURING CYCLE</th>
+                            <th>SHRINKAGE CORRECTION</th>
+                            <th>SMOOTHING PASSES</th>
+                            <th>FIT TOLERANCE</th>
+
+                        {% elif item.material_selection == "Robot Leg" %}
+                            <th>FINAL CURING CYCLE</th>
+                            <th>SHRINKAGE CORRECTION</th>
+                            <th>SUPPORT REMOVAL TIME</th>
+                            <th>LOAD BEARING TEST</th>
+
+                        {% elif item.material_selection == "Vibration Metamaterial" %}
+                            <th>FINAL CURING CYCLE</th>
+                            <th>LATTICE SHRINKAGE CORRECTION</th>
+                            <th>BONDING CHECK SCORE</th>
+                            <th>MASS CHECK</th>
+
+                        {% elif item.material_selection == "Flexible Robot Gripper" %}
+                            <th>FINAL CURING CYCLE</th>
+                            <th>ELASTIC RECOVERY</th>
+                            <th>EDGE FINISHING</th>
+                            <th>PAD ADHESION</th>
+
+                        {% elif item.material_selection == "Medical Prosthetic Joint" %}
+                            <th>FINAL CURING CYCLE</th>
+                            <th>STERILITY BAKE</th>
+                            <th>MICRO GAP MEASURE</th>
+                            <th>ROTATION SMOOTHNESS</th>
+                        {% endif %}
+
+                        <th style="text-align:center;">ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>{{ item.project_id }}</td>
+                        <td>{{ item.material_selection }}</td>
+
+                        <!-- DECRYPTED VALUES -->
+                        {% if item.material_selection == "Robotic Hand" %}
+                            <td>{{ item.decrypted_a_final_curing_cycle }}</td>
+                            <td>{{ item.decrypted_a_shrinkage_correction }}</td>
+                            <td>{{ item.decrypted_a_surface_smoothing_passes }}</td>
+                            <td>{{ item.decrypted_a_fit_tolerance }}</td>
+
+                        {% elif item.material_selection == "Robot Leg" %}
+                            <td>{{ item.decrypted_b_final_curing_cycle }}</td>
+                            <td>{{ item.decrypted_b_shrinkage_correction }}</td>
+                            <td>{{ item.decrypted_b_support_removal_time }}</td>
+                            <td>{{ item.decrypted_b_load_bearing_test }}</td>
+
+                        {% elif item.material_selection == "Vibration Metamaterial" %}
+                            <td>{{ item.decrypted_c_final_curing_cycle }}</td>
+                            <td>{{ item.decrypted_c_lattice_shrinkage_correction }}</td>
+                            <td>{{ item.decrypted_c_bonding_check_score }}</td>
+                            <td>{{ item.decrypted_c_mass_check }}</td>
+
+                        {% elif item.material_selection == "Flexible Robot Gripper" %}
+                            <td>{{ item.decrypted_d_final_curing_cycle }}</td>
+                            <td>{{ item.decrypted_d_elastic_recovery }}</td>
+                            <td>{{ item.decrypted_d_edge_finishing }}</td>
+                            <td>{{ item.decrypted_d_pad_adhesion }}</td>
+
+                        {% elif item.material_selection == "Medical Prosthetic Joint" %}
+                            <td>{{ item.decrypted_e_final_curing_cycle }}</td>
+                            <td>{{ item.decrypted_e_sterility_bake }}</td>
+                            <td>{{ item.decrypted_e_micro_gap_final_measure }}</td>
+                            <td>{{ item.decrypted_e_rotation_smoothness }}</td>
+                        {% endif %}
+
+                        <td><p style="color:white"><strong>....Decrypted....</strong></p></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    {% endif %}
+{% endfor %}
+
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Carousel End -->
+        
+                           
+
+
+
+                             
+
+
+
+
+
+
+        <!-- JavaScript Libraries -->
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+        <script src="lib/tempusdominus/js/moment.min.js"></script>
+        <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+        <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+        
+        <!-- Contact Javascript File -->
+        <script src="mail/jqBootstrapValidation.min.js"></script>
+        <script src="mail/contact.js"></script>
+
+        <!-- Template Javascript -->
+        <script src="js/main.js"></script>
+
+    </body>
+
+</html>

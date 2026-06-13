@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVALUATION Signup & Login</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background Video */
+    video.background-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+      width: 90%;
+      max-width: 1200px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .form-section {
+  width: 400px;
+  background: rgba(255, 255, 255, 0); /* Transparent background */
+  border-radius: 15px;  /* Adding rounded corners */
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.21);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  padding: 30px;
+  color: #fff;
+  
+  /* Adding border outline with rounded corners */
+  border: 2px solid rgba(255, 255, 255, 0.43); /* Light white border */
+}
+
+
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.8rem;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .input-field {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-field input {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.34);
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .input-field label {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #fff;
+      pointer-events: none;
+      transition: 0.3s;
+    }
+
+    .input-field input:focus + label,
+    .input-field input:not(:placeholder-shown) + label {
+      top: -8px;
+      font-size: 12px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    /* UNIFORM BUTTONS */
+    .button-group {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .button-group button,
+    .button-group a {
+      background: rgba(255, 255, 255, 0.34);
+      color: #000;
+      padding: 12px 0;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 16px;
+      width: 200px;
+      display: inline-block;
+      text-align: center;
+      margin: 5px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .button-group button:hover,
+    .button-group a:hover {
+      background:rgba(255, 255, 255, 1.10);
+      color: #000000ff;
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .link a {
+      color: #fff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Video -->
+  <video autoplay muted loop class="background-video">
+    <source src="{% static 'evaluation/evaluation_login/dd.mp4' %}" type="video/mp4">
+  </video>
+
+  <div class="container">
+
+    <!-- SIGN UP FORM -->
+    <div class="form-section">
+      <h2>Eval Sign Up</h2>
+
+      <form action="/evaluation_register/" method="post" autocomplete="off">
+        {% csrf_token %}
+
+        <div class="input-field">
+          <input type="text" name="username" placeholder=" " required>
+          <label>Name</label>
+        </div>
+
+        <div class="input-field">
+          <input type="email" name="email" placeholder=" " required>
+          <label>Email</label>
+        </div>
+
+        <div class="input-field">
+          <input type="tel" name="phone" placeholder=" " pattern="[6789][0-9]{9}" required>
+          <label>Phone Number</label>
+        </div>
+
+        <div class="input-field">
+          <input type="text" name="department" value="EVALUATION" placeholder=" " readonly>
+        </div>
+
+        <div class="button-group">
+          <button type="submit">Sign Up</button>
+          <a href="/">Back</a>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- SIGN IN FORM -->
+    <div class="form-section">
+      <h2>Eval Sign In</h2>
+
+      <form action="/evaluation_login/" method="post" autocomplete="off">
+        {% csrf_token %}
+
+        <div class="input-field">
+          <input type="email" name="email" placeholder=" " required>
+          <label>Email</label>
+        </div>
+
+        <div class="input-field">
+          <input type="password" name="password" placeholder=" " required>
+          <label>Password</label>
+          <span class="toggle-password" onclick="togglePassword(this)">👁️</span>
+        </div>
+
+        <div class="button-group">
+          <button type="submit">Sign In</button>
+          <a href="/">Back</a>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    function togglePassword(element) {
+      const input = element.previousElementSibling;
+      if (input.type === "password") {
+        input.type = "text";
+        element.textContent = "🙈";
+      } else {
+        input.type = "password";
+        element.textContent = "👁️";
+      }
+    }
+  </script>
+
+</body>
+</html>

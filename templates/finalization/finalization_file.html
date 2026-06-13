@@ -1,0 +1,507 @@
+{% comment %} <!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+
+  <base href="/static/evaluation/evaluation_home/">
+
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>evaluation_home</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: NiceRestaurant
+  * Template URL: https://bootstrapmade.com/nice-restaurant-bootstrap-template/
+  * Updated: Jun 06 2025 with Bootstrap v5.3.6
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+
+
+
+    <style>
+
+/* Heading Style */
+h4 {
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 38px;
+    font-weight: 800;
+    text-align: left; /* change from center to left for positioning */
+    position: relative;
+    top: 50px; /* move a little bit upward */
+    left: 108%; /* move 50% towards right */
+    transform: translateX(-25%); /* adjust centering balance */
+    background: linear-gradient(90deg, #00d2ff, #3a47d5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0px 2px 6px rgba(0,0,0,0.4);
+}
+
+
+/* Wrapper for scrollable table */
+.table-container {
+    width: 170%; /* reduce table width */
+    margin: 0 auto; /* center the table */
+    overflow-x: auto; /* enable horizontal scrolling */
+    overflow-y: hidden;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    margin-left:160px;
+    margin-top:80px;
+}
+
+/* Table Styles */
+table {
+    min-width: 900px; /* ensures table stays scrollable if content is wide */
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+thead {
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+}
+
+thead th {
+    padding: 14px 12px;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+tbody tr {
+    transition: all 0.3s ease;
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.01);
+}
+
+td {
+    padding: 12px 10px;
+    text-align: center;
+    color: #000;
+    font-weight: 500;
+}
+
+/* Fancy Buttons */
+.fancy-button {
+    background: linear-gradient(135deg, #00d2ff, #3a47d5);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.fancy-button:hover {
+    background: linear-gradient(135deg, #3a47d5, #00d2ff);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Input Fields */
+input[type="text"] {
+    width: 180px;
+    padding: 7px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    color: #000;
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #3a47d5;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+strong {
+    font-weight: 700;
+}
+
+p {
+    font-weight: 600;
+    color: #333;
+}
+
+
+</style>
+
+
+
+
+
+
+
+
+</head>
+
+<body class="index-page">
+
+
+    <script>
+
+		{% for msg in messages %}
+			alert('{{ msg }}')
+		{% endfor %}
+
+	</script>
+
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <a href="/evaluation_home/" class="logo d-flex align-items-center me-auto me-xl-0">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="assets/img/logo.webp" alt=""> -->
+        <h1 class="sitename">EVALUATION</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/evaluation_home/" >HOME</a></li>
+          <li><a href="/theraphy_final_report/">INTAKE</a></li>
+          <li><a href="/evaluation_scan/">SCANNER</a></li>
+          <li><a href="/evaluation_file/" class="active">SUMMARY</a></li>
+          <li><a href="/evaluation_logout/">LOGOUT</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="container-fluid hero-container" data-aos="fade-up">
+        <div class="row g-0 align-items-center">
+          <div class="col-lg-6 content-col">
+            <div class="content-wrapper">
+              
+
+
+
+
+              <h4>SUMMARY</h4>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>PROJECT ID</th>
+                <th>COGNITIVE SCORE ( % )</th>
+                <th>TUMOR SIZE ( cm³ )</th>
+                <th>RADIATION EFFECTIVENESS ( % )</th>
+                <th>RECOVERY LEVEL</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in data %}
+            {% if item.evaluation_scanned is True %}
+            <tr>
+                <td>{{ item.project_id }}</td>
+                <td>{{ item.evaluation_cognitive_score }}</td>
+                <td>{{ item.evaluation_tumor_size }}</td>
+                <td>{{ item.evaluation_radiation_effectiveness }}</td>
+                <td>{{ item.evaluation_recovery_level }}</td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+          </div>
+
+          
+          
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+
+
+ </main>
+
+  
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ {% endcomment %}
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FINALIZATION Final Data</title>
+ <style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+
+  /* Warm Aurora Background Matching #ffe8c6 */
+  background: linear-gradient(135deg, #3a1c0f, #6b3e26, #a46f44, #ffe8c6);
+  background-size: 500% 500%;
+  animation: auroraMove 12s ease infinite;
+
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+@keyframes auroraMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h2 {
+  margin-top: 40px;
+  font-size: 2.4em;
+
+  /* New Header Gradient with #ffe8c6 */
+  background: linear-gradient(90deg, #ff7b00, #ffba66, #ffe8c6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 800;
+  text-shadow: 0px 3px 15px rgba(255, 180, 80, 0.4);
+}
+
+/* Card Layout */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  width: 85%;
+  max-width: 1050px;
+  margin-top: 40px;
+  padding-bottom: 40px;
+}
+
+/* Card Style Updated with #ffe8c6 Tint */
+.card {
+  background: rgba(255, 232, 198, 0.25);     /* 🔸 #ffe8c6 shade */
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 232, 198, 0.4); /* 🔸 Soft border */
+  border-radius: 20px;
+
+  padding: 20px;
+  text-align: center;
+
+  box-shadow: 0 8px 25px rgba(255, 200, 150, 0.25); /* warm glow */
+  transition: transform 0.3s ease, box-shadow 0.4s ease;
+}
+
+/* Warm Glow Hover */
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 28px rgba(255, 180, 120, 0.45);
+  border-color: rgba(255, 232, 198, 0.8);
+}
+
+.project-id {
+  font-size: 1.15em;
+  color: #ffddaa;     /* Matching #ffe8c6 family */
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+/* Metric Row */
+.metric {
+  margin: 8px 0;
+  font-size: 0.95em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metric span {
+  font-weight: 600;
+}
+
+/* Progress Bars */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+/* Progress Fill with Warm #ffe8c6 Gradient */
+.progress {
+  height: 100%;
+  border-radius: 5px;
+
+  background: linear-gradient(90deg, #ffb36b, #ffe8c6);
+  box-shadow: 0px 0px 8px rgba(255, 200, 150, 0.8);
+  transition: width 0.8s ease, background 0.8s ease;
+}
+
+
+  </style>
+</head>
+<body>
+
+<h2>FINALIZATION FINAL DATA</h2>
+
+<div class="card-container" id="cardContainer"></div>
+
+<script>
+const finalData = JSON.parse('{{ final_data|escapejs }}');
+
+const container = document.getElementById("cardContainer");
+
+function getProgressColor(value) {
+  if (value < 35) return "linear-gradient(90deg, #00ff99, #00cc66)";
+  if (value < 70) return "linear-gradient(90deg, #ffcc00, #ff9900)";
+  return "linear-gradient(90deg, #ff5f6d, #ffc371)";
+}
+
+finalData.forEach(cardData => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  let content = `
+    <div class="project-id">Project ID: ${cardData.project_id}</div>
+  `;
+
+  Object.keys(cardData).forEach(key => {
+    if (key === "project_id") return;
+
+    const value = cardData[key];
+    const numericValue = parseFloat(value) || 0;
+    const width = Math.min(numericValue, 100);
+    const barColor = getProgressColor(numericValue);
+
+    content += `
+      <div class="metric">
+        <span>${key}</span>
+        <span>${value}</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress" style="width:${width}%; background:${barColor};"></div>
+      </div>
+    `;
+  });
+
+  card.innerHTML = content;
+  container.appendChild(card);
+});
+</script>
+
+
+<div style="width:80%; max-width:1000px; text-align:center; margin-top:20px;">
+  <a href="/finalization_home/"
+     style="display:inline-block; width:200px; padding:12px 0; 
+            background:linear-gradient(90deg, #0072ff, #00c6ff);
+            color:white; text-decoration:none; font-weight:600; 
+            border-radius:10px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.3); 
+            transition:transform 0.3s ease;">
+    BACK
+  </a>
+</div>
+
+</body>
+</html>

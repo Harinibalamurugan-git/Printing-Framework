@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+
+    <base href="/static/ad_min/admin_home/">
+
+    <meta charset="utf-8">
+    <title>intake</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Edu+TAS+Beginner:wght@400..700&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link rel="stylesheet" href="lib/animate/animate.min.css"/>
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template -->
+    <link href="css/style.css" rel="stylesheet">
+
+
+  <style>
+
+        
+
+        .form-container {
+            width: 420px;
+            padding: 35px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeIn 1s ease;
+            margin-left:350px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 25px;
+            font-size: 28px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        label {
+            font-size: 15px;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            outline: none;
+            border: none;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+            transition: 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.02);
+        }
+
+        option {
+            color: #000;
+        }
+
+       .btn-submit {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #f68a0a, #ff9f2a);
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #ff9f2a, #f68a0a);
+}
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style> 
+
+</head>
+
+<body>
+
+<script>
+{% for msg in messages %}
+    alert('{{ msg }}')
+{% endfor %}
+</script>
+
+<!-- Spinner -->
+<div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+        <span class="sr-only">Loading...</span>
+    </div>
+</div>
+
+<!-- Navbar -->
+<div class="container-fluid header-top">
+    <div class="container d-flex align-items-center">
+        <div class="d-flex align-items-center h-100">
+            <a href="/adminhome/" class="navbar-brand" style="height: 125px;">
+                <h1 class="text-primary mb-0">DIRECTORATE</h1>
+            </a>
+        </div>
+
+        <div class="nav-bar px-0 py-lg-0" style="height: 80px;">
+            <nav class="navbar navbar-expand-lg navbar-light d-flex justify-content-lg-end">
+                <a href="#" class="navbar-brand-2">
+                    <h1 class="text-primary mb-0"><i class="fas fa-bolt"></i> Electra</h1>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav bg-white">
+
+                        <a href="/adminhome/" class="nav-item nav-link ">HOME</a>
+                        <a href="/requirements/" class="nav-item nav-link active">STIPULATION</a>
+
+                        <div class="nav-item dropdown">
+                            <a href="/" class="nav-link " data-bs-toggle="dropdown">
+                                <span class="dropdown-toggle">CONCURRENCE</span>
+                            </a>
+                            <div class="dropdown-menu">
+                                <a href="/initializationapprove/" class="dropdown-item">INITIALIZATION</a>
+                                <a href="/optimizationapprove/" class="dropdown-item">OPTIMIZATION</a>
+                                <a href="/finalizationapprove/" class="dropdown-item">FINALIZATION</a>
+                                <a href="/evaluationapprove/" class="dropdown-item ">EVALUATION</a>
+                            </div>
+                        </div>
+
+                        <div class="nav-item dropdown">
+                            <a href="/" class="nav-link" data-bs-toggle="dropdown"><span class="dropdown-toggle">SUMMARY</span></a>
+                            <div class="dropdown-menu">
+                                <a href="/initializationmanage/" class="dropdown-item">INITIALIZATION</a>
+                                <a href="/optimizationmanage/" class="dropdown-item">OPTIMIZATION</a>
+                                <a href="/finalizationmanage/" class="dropdown-item">FINALIZATION</a>
+                                <a href="/evaluationmanage/" class="dropdown-item">EVALUATION</a>
+                            </div>
+                        </div>
+
+                        <a href="/managestatus/" class="nav-item nav-link">STATUS</a>
+                        <a href="/adminlogout/" class="nav-item nav-link">LOGOUT</a>
+
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Carousel -->
+<div class="header-carousel owl-carousel overflow-hidden">
+    <div class="header-carousel-item hero-section">
+        <div class="carousel-caption">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-7 animated fadeInLeft">
+
+
+
+                       <form action="/requirements/" method="post" class="form-container">
+    {% csrf_token %}
+
+    <h2 style="color:#f68a0a ;">INTAKE</h2>
+
+    <!-- MATERIAL DROPDOWN -->
+    <div class="form-group">
+        <label>Select Material</label>
+        <select name="material_selection" required>
+            <option value="">--- Choose Material ---</option>
+            <option>Robotic Hand</option>
+            <option>Robot Leg</option>
+            <option>Vibration-Absorbing Metamaterial</option>
+            <option>Flexible Robot Gripper</option>
+            <option>Medical Prosthetic Joint</option>
+        </select>
+    </div>
+
+    <!-- PROJECT DESCRIPTION -->
+    <div class="form-group">
+        <label>Project Description</label>
+        <select name="project_description" required>
+            <option value="">--- Choose Description ---</option>
+            <option>Test sample model</option>
+            <option>Prototype print check</option>
+            <option>Demo component build</option>
+            <option>Trial design output</option>
+            <option>Basic validation piece</option>
+        </select>
+    </div>
+
+    <!-- EXPECTED OUTPUT SIZE -->
+    <div class="form-group">
+        <label>Expected Output Size</label>
+        <select name="expected_output_size" required>
+            <option value="" disabled selected>Select output size</option>
+            <option>45 × 30 × 20 mm</option>
+            <option>60 × 40 × 25 mm</option>
+            <option>75 × 50 × 30 mm</option>
+            <option>100 × 70 × 40 mm</option>
+            <option>120 × 80 × 45 mm</option>
+            <option>150 × 90 × 50 mm</option>
+            <option>180 × 120 × 60 mm</option>
+            <option>200 × 150 × 75 mm</option>
+            <option>250 × 180 × 90 mm</option>
+            <option>Ø 55 mm × 80 mm</option>
+        </select>
+    </div>
+
+    <!-- PRIORITY LEVEL -->
+    <div class="form-group">
+        <label>Priority Level</label>
+        <select name="priority_level" required>
+            <option value="">--- Select Priority ---</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+            <option>Critical</option>
+        </select>
+    </div>
+
+    <!-- SUBMIT BUTTON -->
+    <button type="submit" class="btn-submit">Submit</button>
+
+    <button type="button" class="btn-submit" onclick="window.location.href='/adminhome/'">
+    Back
+</button>
+
+</form>
+
+
+
+                        
+                        
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Back to Top -->
+<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="lib/wow/wow.min.js"></script>
+<script src="lib/easing/easing.min.js"></script>
+<script src="lib/waypoints/waypoints.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

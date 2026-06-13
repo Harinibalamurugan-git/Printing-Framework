@@ -1,0 +1,488 @@
+{% comment %} <!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+
+
+  <base href="/static/ad_min/admin_home/">
+
+  
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>ANALYTICS_MANAGE</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Mulish:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Craftivo
+  * Template URL: https://bootstrapmade.com/craftivo-bootstrap-portfolio-template/
+  * Updated: Oct 04 2025 with Bootstrap v5.3.8
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+
+
+<style>
+    table {
+      width: 90%;
+      margin: 60px auto;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    th {
+      background: linear-gradient(90deg, #ff4b2b, #ff416c);
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 14px 20px;
+      font-size: 15px;
+    }
+
+    td {
+      text-align: center;
+      padding: 12px 15px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.1);
+      transition: 0.3s ease;
+    }
+
+    .btn-approve, .btn-reject {
+      border: none;
+      border-radius: 20px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-approve {
+      background: linear-gradient(90deg, #00c851, #007e33);
+    }
+
+    .btn-approve:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #28a745, #00c851);
+    }
+
+    .btn-reject {
+      background: linear-gradient(90deg, #ff4444, #cc0000);
+    }
+
+    .btn-reject:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #ff6b6b, #c0392b);
+    }
+
+    td[colspan="2"] {
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .approved {
+      color: #00ff88;
+      background: rgba(0, 255, 136, 0.15);
+      border-radius: 8px;
+      padding: 6px 12px;
+    }
+
+    .rejected {
+      color: #ff4d4d;
+      background: rgba(255, 77, 77, 0.15);
+      border-radius: 8px;
+      padding: 6px 12px;
+    }
+
+    .table-title {
+      font-size: 35px;
+      font-weight: 600;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 25px;
+      color: #fff;
+      background: linear-gradient(90deg, #ff4b2b, #ff416c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+
+
+
+
+</head>
+
+<body class="index-page">
+
+
+
+
+
+  <script>
+
+		{% for msg in messages %}
+			alert('{{ msg }}')
+		{% endfor %}
+
+	</script>
+
+
+
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="/adminhome/" class="logo d-flex align-items-center me-auto">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="assets/img/logo.webp" alt=""> -->
+        <h1 class="sitename">ADMIN</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/adminhome/" class="active">HOME</a></li>
+          <li><a href="/requirements/">INTAKE</a></li>
+          <li class="dropdown"><a href="/adminhome/"><span>APPROVAL</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="/formulationapprove/">FORMULATION</a></li>
+              <li><a href="/synthesisapprove/">SYNTHESIS</a></li>
+                  <li><a href="/evaluationapprove/">EVALUATION</a></li>
+                  <li><a href="/predictionapprove/">PREDICTION</a></li>
+            </ul>
+          </li>
+          <li class="dropdown"><a href="/adminhome/"><span>REPORTS</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="/formulationmanage/">FORMULATION</a></li>
+              <li><a href="/synthesismanage/">SYNTHESIS</a></li>
+                  <li><a href="/evaluationmanage/">EVALUATION</a></li>
+                  <li><a href="/predictionmanage/">PREDICTION</a></li>
+            </ul>
+          </li>
+          <li><a href="/managestatus/">STATUS</a></li>
+          <li><a href="/adminlogout/">LOGOUT</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+
+      <img src="assets/img/profile/profile-bg-5.webp" alt="" data-aos="fade-in">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center" style="margin-top:-20px;">
+
+            
+
+
+              <!-- 🌟 Title Added Here -->
+              <h4 class="table-title">ANALYTICS MANAGE</h4>
+
+              <table>
+                <thead>
+                    <tr>
+                        <th>PROJECT ID</th>
+                        <th>COATING TIME</th>
+                                            <th>DRYING TIME</th>
+                                            <th>ASSEMBLY TIME</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in data %}
+                    <tr>
+                        <td>{{ item.project_id }}</td>
+                        <td>{{ item.fabrication_coating_time }}</td>
+                                                    <td>{{ item.fabrication_drying_time }}</td>
+                                                    <td>{{ item.fabrication_assembly_time }}</td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+              </table>
+
+
+
+
+
+
+
+
+
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    
+
+    
+
+   
+  </main>
+
+ 
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+     
+
+ 
+
+</body>
+
+</html> {% endcomment %}
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVALUATION FINAL DATA</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2b5876, #4e4376, #43cea2);
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h2 {
+      margin-top: 40px;
+      font-size: 2.4em;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      width: 80%;
+      max-width: 1000px;
+      margin-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,255,255,0.3);
+    }
+
+    .project-id {
+      font-size: 1.1em;
+      color: #a7ff83;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .metric { margin: 7px 0; font-size: 0.9em; display: flex; justify-content: space-between; }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .progress {
+      height: 100%;
+      border-radius: 5px;
+      transition: width 0.8s ease, background 0.8s ease;
+    }
+  </style>
+
+</head>
+<body>
+
+<h2>EVALUATION FINAL DATA</h2>
+
+<div class="card-container" id="cardContainer"></div>
+
+<script>
+
+const projectIds = JSON.parse('{{ project_ids|escapejs }}');
+
+const da = JSON.parse('{{ da_list|escapejs }}');
+const mp = JSON.parse('{{ mp_list|escapejs }}');
+const sf = JSON.parse('{{ sf_list|escapejs }}');
+const ft = JSON.parse('{{ ft_list|escapejs }}');
+const ss = JSON.parse('{{ ss_list|escapejs }}');
+
+const container = document.getElementById("cardContainer");
+
+function getProgressColor(value) {
+  if (value < 35) return "linear-gradient(90deg, #00ff99, #00cc66)";
+  if (value < 70) return "linear-gradient(90deg, #ffcc00, #ff9900)";
+  return "linear-gradient(90deg, #ff5f6d, #ffc371)";
+}
+
+projectIds.forEach((id, i) => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const metrics = [
+    { label: "DIMENSIONAL ACCURACY (%)", value: da[i] },
+    { label: "MATERIAL PROPERTY MATCH (%)", value: mp[i] },
+    { label: "SURFACE FINISH (%)", value: sf[i] },
+    { label: "FUNCTIONAL TESTING (%)", value: ft[i] },
+    { label: "STRUCTURAL STABILITY (%)", value: ss[i] },
+  ];
+
+  let content = `<div class="project-id">Project ID: ${id}</div>`;
+
+  metrics.forEach(m => {
+    const numericValue = parseFloat(m.value) || 0;
+    const width = Math.min(numericValue, 100);
+    const barColor = getProgressColor(numericValue);
+
+    content += `
+      <div class="metric">
+        <span>${m.label}</span>
+        <span>${m.value}</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress" style="width:${width}%; background:${barColor};"></div>
+      </div>
+    `;
+  });
+
+  card.innerHTML = content;
+  container.appendChild(card);
+});
+</script>
+
+<div style="width:80%; max-width:1000px; text-align:center; margin-top:20px;">
+  <a href="/adminhome/"
+     style="display:inline-block; width:200px; padding:12px 0; 
+            background:linear-gradient(90deg, #0072ff, #00c6ff); 
+            color:white; text-decoration:none; font-weight:600; 
+            border-radius:10px;">
+    BACK
+  </a>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

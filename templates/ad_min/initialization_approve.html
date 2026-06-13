@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+
+    <base href="/static/ad_min/admin_home/">
+
+    <meta charset="utf-8">
+    <title>init approve</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Edu+TAS+Beginner:wght@400..700&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link rel="stylesheet" href="lib/animate/animate.min.css"/>
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template -->
+    <link href="css/style.css" rel="stylesheet">
+
+
+<style>
+
+.title-wrapper {
+  width: 100%;
+  margin-left: 250px;
+  margin-top:-300px;
+}
+
+.table-wrapper {
+  width: 100%;
+  margin-top: 20px;
+  margin-left: 263px;
+}
+
+/* CLEAN SOFT-LINE TABLE */
+.clean-table {
+  width: 85%;
+  margin: 20px auto;
+  border-collapse: separate;
+  border-spacing: 0 12px;  
+  font-family: 'Inter', sans-serif;
+}
+
+.clean-table th {
+  text-align: left;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.clean-table thead tr {
+  border-bottom: 2px solid #d9d9d9;
+}
+
+.clean-table tbody tr {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.clean-table td {
+  padding: 18px;
+  color: #ffffff;
+  font-size: 15px;
+  border-bottom: 1px solid #555;
+}
+
+.clean-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transition: 0.2s ease;
+}
+
+/* Buttons */
+.btn-approve,
+.btn-reject {
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+}
+
+.btn-approve { background: #3fae49; }
+.btn-reject { background: #d34060; }
+
+/* Title */
+.table-title {
+  font-size: 35px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<script>
+{% for msg in messages %}
+    alert('{{ msg }}')
+{% endfor %}
+</script>
+
+<!-- Spinner -->
+<div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+        <span class="sr-only">Loading...</span>
+    </div>
+</div>
+
+<!-- Navbar -->
+<div class="container-fluid header-top">
+    <div class="container d-flex align-items-center">
+        <div class="d-flex align-items-center h-100">
+            <a href="/adminhome/" class="navbar-brand" style="height: 125px;">
+                <h1 class="text-primary mb-0">DIRECTORATE</h1>
+            </a>
+        </div>
+
+        <div class="nav-bar px-0 py-lg-0" style="height: 80px;">
+            <nav class="navbar navbar-expand-lg navbar-light d-flex justify-content-lg-end">
+                <a href="#" class="navbar-brand-2">
+                    <h1 class="text-primary mb-0"><i class="fas fa-bolt"></i> Electra</h1>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav bg-white">
+
+                        <a href="/adminhome/" class="nav-item nav-link ">HOME</a>
+                        <a href="/requirements/" class="nav-item nav-link">STIPULATION</a>
+
+                        <div class="nav-item dropdown">
+                            <a href="/" class="nav-link active" data-bs-toggle="dropdown">
+                                <span class="dropdown-toggle">CONCURRENCE</span>
+                            </a>
+                            <div class="dropdown-menu">
+                                <a href="/initializationapprove/" class="dropdown-item active">INITIALIZATION</a>
+                                <a href="/optimizationapprove/" class="dropdown-item">OPTIMIZATION</a>
+                                <a href="/finalizationapprove/" class="dropdown-item">FINALIZATION</a>
+                                <a href="/evaluationapprove/" class="dropdown-item">EVALUATION</a>
+                            </div>
+                        </div>
+
+                        <div class="nav-item dropdown">
+                            <a href="/" class="nav-link" data-bs-toggle="dropdown"><span class="dropdown-toggle">SUMMARY</span></a>
+                            <div class="dropdown-menu">
+                                <a href="/initializationmanage/" class="dropdown-item">INITIALIZATION</a>
+                                <a href="/optimizationmanage/" class="dropdown-item">OPTIMIZATION</a>
+                                <a href="/finalizationmanage/" class="dropdown-item">FINALIZATION</a>
+                                <a href="/evaluationmanage/" class="dropdown-item">EVALUATION</a>
+                            </div>
+                        </div>
+
+                        <a href="/managestatus/" class="nav-item nav-link">STATUS</a>
+                        <a href="/adminlogout/" class="nav-item nav-link">LOGOUT</a>
+
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Carousel -->
+<div class="header-carousel owl-carousel overflow-hidden">
+    <div class="header-carousel-item hero-section">
+        <div class="carousel-caption">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-7 animated fadeInLeft">
+
+
+
+
+                        <!-- TITLE SEPARATED -->
+                        <div class="title-wrapper">
+                            <h4 class="table-title">INITIALIZATION APPROVE</h4>
+                        </div>
+
+
+
+                        <!-- TABLE SEPARATED -->
+                        <div class="table-wrapper">
+                            <table class="clean-table">
+                                <thead>
+                                    <tr>
+                                        <th>EMP_ID</th>
+                                        <th>NAME</th>
+                                        <th>EMAIL</th>
+                                        <th>PHONE</th>
+                                        <th colspan="2">ACTION</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for i in data %}
+                                    <tr>
+                                        <td>{{ i.emp_id }}</td>
+                                        <td>{{ i.name }}</td>
+                                        <td>{{ i.email }}</td>
+                                        <td>{{ i.phone }}</td>
+
+                                        {% if not i.approve and not i.reject %}
+                                            <td><a href="/approve/{{i.id}}/"><button class="btn-approve">Approve</button></a></td>
+                                            <td><a href="/reject/{{i.id}}/"><button class="btn-reject">Reject</button></a></td>
+
+                                        {% elif i.approve %}
+                                            <td colspan="2" style="color:#00eaff;font-weight:bold;">APPROVED</td>
+
+                                        {% elif i.reject %}
+                                            <td colspan="2" style="color:#ff66ff;font-weight:bold;">REJECTED</td>
+                                        {% endif %}
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div> <!-- table-wrapper end -->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Back to Top -->
+<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="lib/wow/wow.min.js"></script>
+<script src="lib/easing/easing.min.js"></script>
+<script src="lib/waypoints/waypoints.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
